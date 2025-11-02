@@ -1,0 +1,150 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点击查看志明三张帅气逼人照片</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f5f5f5;
+            font-family: -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            gap: 1.2rem;
+        }
+        h1 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .view-btn {
+            padding: 1rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .photo1-btn { background: #4299e1; }
+        .photo1-btn:hover { background: #3182ce; transform: translateY(-2px); }
+        .photo2-btn { background: #48bb78; }
+        .photo2-btn:hover { background: #38a169; transform: translateY(-2px); }
+        .photo3-btn { background: #9f7aea; }
+        .photo3-btn:hover { background: #805ad5; transform: translateY(-2px); }
+        /* 弹窗通用样式 */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .content-container {
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+        }
+        .view-photo {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            object-fit: contain;
+            max-height: 80vh; /* 限制照片高度，避免超出屏幕 */
+        }
+        .close-btn {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            color: #fff;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>点击按钮查看志明三张帅气逼人照片</h1>
+    <div class="btn-group">
+        <button class="view-btn photo1-btn" id="photo1Btn">查看照片1</button>
+        <button class="view-btn photo2-btn" id="photo2Btn">查看照片2</button>
+        <button class="view-btn photo3-btn" id="photo3Btn">查看照片3</button>
+    </div>
+
+    <!-- 照片1弹窗 -->
+    <div class="overlay" id="photo1Overlay">
+        <div class="content-container">
+            <button class="close-btn" id="photo1CloseBtn">×</button>
+            <img src="IMG_20251006_220906.jpg" alt="照片1" class="view-photo">
+        </div>
+    </div>
+
+    <!-- 照片2弹窗 -->
+    <div class="overlay" id="photo2Overlay">
+        <div class="content-container">
+            <button class="close-btn" id="photo2CloseBtn">×</button>
+            <img src="Screenshot_20251102_204310.jpg" alt="照片2" class="view-photo">
+        </div>
+    </div>
+
+    <!-- 照片3弹窗 -->
+    <div class="overlay" id="photo3Overlay">
+        <div class="content-container">
+            <button class="close-btn" id="photo3CloseBtn">×</button>
+            <img src="Screenshot_20251102_204423.jpg" alt="照片3" class="view-photo">
+        </div>
+    </div>
+
+    <script>
+        // 照片1相关
+        const photo1Btn = document.getElementById('photo1Btn');
+        const photo1Overlay = document.getElementById('photo1Overlay');
+        const photo1CloseBtn = document.getElementById('photo1CloseBtn');
+        photo1Btn.addEventListener('click', () => photo1Overlay.classList.add('active'));
+        photo1CloseBtn.addEventListener('click', () => photo1Overlay.classList.remove('active'));
+        photo1Overlay.addEventListener('click', (e) => e.target === photo1Overlay && photo1Overlay.classList.remove('active'));
+
+        // 照片2相关
+        const photo2Btn = document.getElementById('photo2Btn');
+        const photo2Overlay = document.getElementById('photo2Overlay');
+        const photo2CloseBtn = document.getElementById('photo2CloseBtn');
+        photo2Btn.addEventListener('click', () => photo2Overlay.classList.add('active'));
+        photo2CloseBtn.addEventListener('click', () => photo2Overlay.classList.remove('active'));
+        photo2Overlay.addEventListener('click', (e) => e.target === photo2Overlay && photo2Overlay.classList.remove('active'));
+
+        // 照片3相关
+        const photo3Btn = document.getElementById('photo3Btn');
+        const photo3Overlay = document.getElementById('photo3Overlay');
+        const photo3CloseBtn = document.getElementById('photo3CloseBtn');
+        photo3Btn.addEventListener('click', () => photo3Overlay.classList.add('active'));
+        photo3CloseBtn.addEventListener('click', () => photo3Overlay.classList.remove('active'));
+        photo3Overlay.addEventListener('click', (e) => e.target === photo3Overlay && photo3Overlay.classList.remove('active'));
+    </script>
+</body>
+</html>
